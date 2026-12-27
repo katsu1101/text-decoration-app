@@ -59,9 +59,21 @@ const createMeasurerFromElement = (element: HTMLElement): TextMeasurer | null =>
   };
 };
 
+// 計測前（初期表示・JS無効時）でも候補カードが空にならないよう、
+// 文字幅をざっくり見積もる仮の計測器。表示後に実測値へ置き換わる。
+const fallbackMeasurer: TextMeasurer = {
+  measurePx: (text) =>
+    [...text].reduce((sum, ch) => {
+      if (ch === " ") return sum + 4;
+      return sum + ((ch.codePointAt(0) ?? 0) >= 0x2000 ? 15 : 7.5);
+    }, 0),
+  spacePx: 4,
+  hPx: 15,
+};
+
 export default function PatternGrid({inputText, onCopiedAction, theme, patterns}: PatternGridProps) {
   const firstPreviewRef = useRef<HTMLPreElement | null>(null);
-  const [measurer, setMeasurer] = useState<TextMeasurer | null>(null);
+  const [measurer, setMeasurer] = useState<TextMeasurer>(fallbackMeasurer);
 
   useEffect(() => {
     const element = firstPreviewRef.current;
@@ -76,8 +88,7 @@ export default function PatternGrid({inputText, onCopiedAction, theme, patterns}
       patterns.find((x) => x.id === patternId);
     if (!pattern) return;
 
-    const output =
-      measurer && pattern.buildMeasured(inputText, measurer) || ""
+    const output = pattern.buildMeasured(inputText, measurer);
 
     try {
       await copyToClipboard(output);
@@ -90,8 +101,7 @@ export default function PatternGrid({inputText, onCopiedAction, theme, patterns}
   return (
     <section className="grid grid-cols-1 md:grid-cols-3 gap-3" aria-label="パターン一覧">
       {patterns.map((p, index) => {
-        const previewText =
-          measurer && p.buildMeasured(inputText, measurer);
+        const previewText = p.buildMeasured(inputText, measurer);
 
         return (
           <button

@@ -21,7 +21,7 @@ export default function TextInput({value, onChangeAction, placeholder, theme}: T
 
         <textarea
           className={cn(
-            "xlike whitespace-pre-wrap break-words",
+            "xlike xlike-input whitespace-pre-wrap break-words",
             "text-[15px] leading-5",          // 15px + line-height: 1.25(=20px)
             "antialiased",                           // 近い“見え方”になりやすい
             "w-full min-h-[96px] resize-y",
