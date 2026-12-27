@@ -63,6 +63,13 @@
     font-variation-settings: normal;
 }
 
+/* スマホでは入力欄を16pxにして、iPhone Safariの自動拡大を避ける（PCは15pxのまま） */
+@media (max-width: 639px) {
+    .xlike-input {
+        font-size: 16px;
+    }
+}
+
 :root {
     --radius: 0.625rem;
     --background: oklch(1 0 0);

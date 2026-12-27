@@ -14,10 +14,10 @@ export default function Page() {
   return (
     <>
       <section className="px-4 pt-2 max-w-[1100px] mx-auto">
-        <h1 className="text-sm font-medium leading-tight">
+        <h1 className="text-base font-semibold leading-tight">
           デコ文字メーカー（枠デコ）
         </h1>
-        <p className="text-xs opacity-70 leading-snug">
+        <p className="text-sm opacity-80 leading-snug">
           X（旧Twitter）投稿向けのデコ文字・枠デコを作れる無料ツール。
           <Link href="/guide/waku" className="underline ml-1">
             使い方

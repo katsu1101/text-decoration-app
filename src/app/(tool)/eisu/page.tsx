@@ -13,10 +13,10 @@ export const metadata = createPageMetadata({
 export default function EisuPage() {
   return <>
     <section className="px-4 pt-2 max-w-[1100px] mx-auto">
-      <h1 className="text-sm font-medium leading-tight">
+      <h1 className="text-base font-semibold leading-tight">
         英字デコ
       </h1>
-      <p className="text-xs opacity-70 leading-snug">
+      <p className="text-sm opacity-80 leading-snug">
         アルファベットを装飾文字に変換できます。
         <Link href="/guide/eisu" className="underline ml-1">
           使い方
