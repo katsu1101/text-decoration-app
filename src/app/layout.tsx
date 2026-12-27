@@ -23,6 +23,9 @@ export const metadata: Metadata = {
       {url: `${siteMeta.basePath}/favicon-16x16.png`, sizes: "16x16", type: "image/png"},
       {url: `${siteMeta.basePath}/favicon-32x32.png`, sizes: "32x32", type: "image/png"},
     ],
+    apple: [
+      {url: `${siteMeta.basePath}/icon-192x192.png`, sizes: "192x192", type: "image/png"},
+    ],
   },
 
   openGraph: {
