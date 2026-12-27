@@ -1,7 +1,7 @@
 {
   "name": "デコ文字メーカー",
   "short_name": "デコ文字メーカー",
-  "defaultDocument": "X投稿に使えるデコ文字・枠デコ・英字デコ",
+  "description": "X投稿に使えるデコ文字・枠デコ・英字デコ",
   "start_url": "https://katsu1101.github.io/text-decoration-app/",
   "display": "standalone",
   "background_color": "#ffc0c0",

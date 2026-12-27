@@ -1,13 +1,14 @@
 import ClientMoriPage  from "@/components/ClientMoroPage";
-import type {Metadata} from "next";
+import {createPageMetadata} from "@/lib/pageMetadata";
 import Link            from "next/link";
 import React           from "react";
 
-export const metadata: Metadata = {
-  title: "デコ文字メーカー｜もり文字",
+export const metadata = createPageMetadata({
+  title: "もり文字",
   description:
-    "もり文字は、装飾記号を多めに使った文字装飾モードです。名前や短文を目立たせたいときに使えます。"
-};
+    "もり文字は、装飾記号を多めに使った文字装飾モードです。名前や短文を目立たせたいときに使えます。",
+  path: "/mori/",
+});
 
 export default function MoriPage() {
   return <>

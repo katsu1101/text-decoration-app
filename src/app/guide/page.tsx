@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import {createPageMetadata} from "@/lib/pageMetadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "使い方ガイド",
   description:
     "デコ文字メーカーの枠デコ・英数デコ・もり文字の使い方と注意点をまとめたガイドです。",
-};
+  path: "/guide/",
+});
 
 export default function Page() {
   return (

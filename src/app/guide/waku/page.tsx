@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import {createPageMetadata} from "@/lib/pageMetadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "枠デコの使い方",
   description:
     "枠デコ（記号などを組み合わせて文字の周りを囲む・飾る）の使い方と注意点を解説します。",
-};
+  path: "/guide/waku/",
+});
 
 export default function Page() {
   return (

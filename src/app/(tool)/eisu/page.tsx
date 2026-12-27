@@ -1,13 +1,14 @@
 // src/app/eisu/page.tsx
 import ClientPage      from "@/components/ClientPage";
-import type {Metadata} from "next";
+import {createPageMetadata} from "@/lib/pageMetadata";
 import Link            from "next/link";
 
-export const metadata: Metadata = {
-  title: "デコ文字メーカー｜英字デコ",
+export const metadata = createPageMetadata({
+  title: "英字デコ",
   description:
-    "英数デコは、アルファベットや数字を文字装飾として変換するモードです。作成した文字はコピペしてX（旧Twitter）などに使えます。"
-};
+    "英数デコは、アルファベットや数字を文字装飾として変換するモードです。作成した文字はコピペしてX（旧Twitter）などに使えます。",
+  path: "/eisu/",
+});
 
 export default function EisuPage() {
   return <>
