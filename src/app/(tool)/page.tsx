@@ -1,13 +1,14 @@
 import ClientPage      from "@/components/ClientPage";
-import type {Metadata} from "next";
+import {createPageMetadata} from "@/lib/pageMetadata";
 import Link            from "next/link";
 
-export const metadata: Metadata = {
-  title: "デコ文字メーカー｜枠デコ",
+export const metadata = createPageMetadata({
+  title: "枠デコ",
   description:
     "デコ文字メーカーは、X（旧Twitter）向けの文字装飾をコピペで作れる無料アプリです。" +
-    "枠デコは、文字の周りを飾るモードです。"
-};
+    "枠デコは、文字の周りを飾るモードです。",
+  path: "/",
+});
 
 export default function Page() {
   return (

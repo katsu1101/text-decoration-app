@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import {createPageMetadata} from "@/lib/pageMetadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "英数デコの使い方",
   description:
     "英数デコは、英字・数字を「筆記体」「黒板文字」「丸文字」などの飾り文字に変換するツールです。使い方と注意点、表示が崩れるときの対処をまとめます。",
-};
+  path: "/guide/eisu/",
+});
 
 export default function Page() {
   return (

@@ -14,14 +14,14 @@ const entries: Entry[] = [
   {path: "/", changeFrequency: "weekly", priority: 1.0},
 
   // ツール本体
-  {path: "/eisu", changeFrequency: "weekly", priority: 0.9},
-  {path: "/mori", changeFrequency: "weekly", priority: 0.9},
+  {path: "/eisu/", changeFrequency: "weekly", priority: 0.9},
+  {path: "/mori/", changeFrequency: "weekly", priority: 0.9},
 
   // 使い方
-  {path: "/guide", changeFrequency: "monthly", priority: 0.7},
-  {path: "/guide/waku", changeFrequency: "monthly", priority: 0.6},
-  {path: "/guide/eisu", changeFrequency: "monthly", priority: 0.6},
-  {path: "/guide/mori", changeFrequency: "monthly", priority: 0.6},
+  {path: "/guide/", changeFrequency: "monthly", priority: 0.7},
+  {path: "/guide/waku/", changeFrequency: "monthly", priority: 0.6},
+  {path: "/guide/eisu/", changeFrequency: "monthly", priority: 0.6},
+  {path: "/guide/mori/", changeFrequency: "monthly", priority: 0.6},
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

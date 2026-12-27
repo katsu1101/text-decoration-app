@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import {createPageMetadata} from "@/lib/pageMetadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "もり文字の使い方",
   description:
     "もり文字は、文字の上に記号（結合文字）を重ねて“盛る”装飾を作るツールです。使い方と注意点、崩れやすいケースの対処を解説します。",
-};
+  path: "/guide/mori/",
+});
 
 export default function Page() {
   return (
