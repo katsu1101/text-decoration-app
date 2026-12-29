@@ -1,5 +1,5 @@
 import {siteMeta}          from "@/lib/siteMetadata";
-import {Metadata}          from "next";
+import {Metadata, Viewport} from "next";
 import {Geist, Geist_Mono} from "next/font/google";
 import "./globals.css";
 import React               from "react";
@@ -54,6 +54,34 @@ export const metadata: Metadata = {
   },
 };
 
+// マニフェストの theme_color と合わせる
+export const viewport: Viewport = {
+  themeColor: "#000000",
+};
+
+// AI検索・引用向けの構造化データ
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: siteMeta.name,
+  url: siteMeta.url,
+  description: siteMeta.description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Web",
+  inLanguage: "ja",
+  author: {
+    "@type": "Person",
+    name: "かつき",
+    alternateName: "katsu1101",
+    url: "https://katsu1101.github.io/",
+  },
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "JPY",
+  },
+};
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -71,6 +99,10 @@ export default function RootLayout({children}: { children: React.ReactNode }) {
     <body
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData)}}
+    />
     {children}
     </body>
     </html>
