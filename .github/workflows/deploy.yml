@@ -24,7 +24,7 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
-          # cache: pnpm  ← ここは消す（pnpm未導入だと落ちる）
+          package-manager-cache: false
 
       - name: Setup pnpm (with cache)
         uses: pnpm/action-setup@v5
