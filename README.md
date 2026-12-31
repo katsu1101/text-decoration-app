@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# デコ文字メーカー
 
-## Getting Started
+X（旧Twitter）投稿などに使えるデコ文字を作る無料のWebツールです。文字を入力すると装飾候補が並び、カードをタップするだけでコピーできます。
 
-First, run the development server:
+公開サイト: https://katsu1101.github.io/text-decoration-app/
+
+## できること
+
+入力した文字を、次の3つのモードで装飾できます。モードは画面上部のタブで切り替えられます。
+
+| モード | 内容 | パス |
+| --- | --- | --- |
+| 枠デコ | 花飾りや罫線などの枠で文字を囲む | `/` |
+| 英字デコ | 英字・数字を装飾文字に変換する | `/eisu/` |
+| もり文字 | 結合文字を重ねて文字を装飾する | `/mori/` |
+
+- 候補カードをタップすると、装飾結果がクリップボードにコピーされます。
+- スマートフォンでも使えます。ホーム画面に追加することもできます。
+- 使い方ガイドページ（`/guide/`、各モード別は `/guide/waku/`・`/guide/eisu/`・`/guide/mori/`）があります。
+
+## 開発
+
+Next.js（App Router）+ React + TypeScript + Tailwind CSS で作られた静的サイトです。
+
+必要なもの:
+
+- Node.js 20以上（`package.json` の `engines` による）
+- pnpm 10.26.2（`package.json` の `packageManager` による）
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# 依存関係のインストール
+pnpm install
+
+# 開発サーバーの起動（http://localhost:3000）
 pnpm dev
-# or
-bun dev
+
+# Lint
+pnpm lint
+
+# 本番ビルド（静的書き出し。out/ に出力されます）
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`pnpm build` では `NEXT_PUBLIC_BASE_PATH=/text-decoration-app` が設定され、GitHub Pages のプロジェクトサイト（`/<リポジトリ名>/` 配下）で配信できる形で `out/` に静的ファイルが書き出されます。開発サーバーではベースパスなしで動作します。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 公開方法
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+GitHub Pages で公開しています。
 
-## Learn More
+- `master` ブランチへプッシュすると、GitHub Actions のワークフロー（`.github/workflows/deploy.yml`）が自動でビルドし、生成物を `gh-pages` ブランチへデプロイします。
+- ワークフローは手動実行（`workflow_dispatch`）もできます。
 
-To learn more about Next.js, take a look at the following resources:
+## ディレクトリ構成
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+  app/
+    (tool)/     ツール本体のページ（枠デコ・英字デコ・もり文字）
+    guide/      使い方ガイドのページ
+    layout.tsx  全体レイアウトとメタデータ
+    sitemap.ts  サイトマップ生成
+    robots.ts   robots.txt 生成
+  components/   入力欄・候補カード・モード切替などの部品
+  modes/        モードごとの設定（waku / eisu / mori）
+  lib/          装飾パターンのデータ、サイト情報、メタデータ生成など
+public/         アイコン、共有画像、マニフェスト、llms.txt など
+```
