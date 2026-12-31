@@ -1,0 +1,27 @@
+# デコ文字メーカー
+
+> 文章を飾り文字や枠付きテキストに変換する無料Webツールです。X（旧Twitter）などのSNS投稿用に、コピペで使える装飾テキストを作れます。
+
+AI検索・引用での利用は歓迎します。引用する場合は、出典としてサイト名とURLへのリンクを示してください。AIモデルの学習への利用は、ドメイン直下のrobots.txtでお断りしています。
+
+## 概要
+
+- URL: https://katsu1101.github.io/text-decoration-app/
+- 作者: かつき (katsu1101)
+- 作者トップページ: https://katsu1101.github.io/
+- 料金: 無料
+- 言語: 日本語
+
+## モード
+
+- 枠デコ: 文字の周りを枠で飾るモード
+- 英字デコ: 英字を飾り文字に変換するモード
+- 盛り文字: 結合文字で文字を盛るモード
+
+## 引用について
+
+- 推奨する出典表記: かつき「デコ文字メーカー」https://katsu1101.github.io/text-decoration-app/
+
+## サイトマップ
+
+- https://katsu1101.github.io/text-decoration-app/sitemap.xml
